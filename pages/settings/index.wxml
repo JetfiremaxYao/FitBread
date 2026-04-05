@@ -1,0 +1,12 @@
+<view class="page settings-page">
+  <view class="card-soft settings-head">
+    <view class="page-title">设置</view>
+    <view class="page-desc">基础框架阶段先保留常用配置入口。</view>
+  </view>
+
+  <view class="section card settings-card">
+    <view class="settings-item" bindtap="onToggle"><text>消息提醒</text><text class="muted">></text></view>
+    <view class="settings-item" bindtap="onToggle"><text>隐私与授权</text><text class="muted">></text></view>
+    <view class="settings-item" bindtap="onToggle"><text>缓存管理</text><text class="muted">></text></view>
+  </view>
+</view>

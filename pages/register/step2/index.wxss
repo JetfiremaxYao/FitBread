@@ -1,0 +1,11 @@
+@import '../step1/index.wxss';
+
+.tip-box {
+  margin-top: 24rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 22rpx;
+  background: #f5efe4;
+  color: var(--primary);
+  font-size: 24rpx;
+  line-height: 1.6;
+}

@@ -1,0 +1,84 @@
+<view class="page profile-page">
+  <view class="profile-day">PERSONAL SPACE</view>
+  <view class="profile-title">我的记录</view>
+
+  <view class="profile-header card-soft">
+    <view class="avatar">👤</view>
+    <view class="profile-meta">
+      <view class="profile-name">{{user.nickname}}</view>
+      <view class="profile-subtitle">坚持打卡 {{user.streak}} 天 · 搭配模式</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="grid-3">
+      <view class="stat-card">
+        <text class="stat-value">{{user.streak}}</text>
+        <text class="stat-label">坚持天数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{user.checkins}}</text>
+        <text class="stat-label">打卡次数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{user.weightChange}}</text>
+        <text class="stat-label">体重变化</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section menu-card card">
+    <view class="menu-item" data-target="schedule" bindtap="onNavigate">
+      <view class="menu-main">
+        <text class="menu-icon">📅</text>
+        <text>我的排班</text>
+      </view>
+      <text class="muted">></text>
+    </view>
+    <view class="menu-item" data-target="body" bindtap="onNavigate">
+      <view class="menu-main">
+        <text class="menu-icon">📈</text>
+        <text>身体数据</text>
+      </view>
+      <text class="muted">></text>
+    </view>
+    <view class="menu-item" data-target="mode" bindtap="onNavigate">
+      <view class="menu-main">
+        <text class="menu-icon">🍞</text>
+        <text>饮食模式</text>
+      </view>
+      <text class="muted">></text>
+    </view>
+  </view>
+
+  <view class="section menu-card card">
+    <view class="menu-item" data-target="profile" bindtap="onNavigate">
+      <view class="menu-main">
+        <text class="menu-icon">✏️</text>
+        <text>修改资料</text>
+      </view>
+      <text class="muted">></text>
+    </view>
+    <view class="menu-item" data-target="goal" bindtap="onNavigate">
+      <view class="menu-main">
+        <text class="menu-icon">🎯</text>
+        <text>目标设置</text>
+      </view>
+      <text class="muted">></text>
+    </view>
+    <view class="menu-item" data-target="achievements" bindtap="onNavigate">
+      <view class="menu-main">
+        <text class="menu-icon">🏆</text>
+        <text>成就中心</text>
+      </view>
+      <text class="muted">></text>
+    </view>
+    <view class="menu-item" data-target="settings" bindtap="onNavigate">
+      <view class="menu-main">
+        <text class="menu-icon">⚙️</text>
+        <text>设置</text>
+      </view>
+      <text class="muted">></text>
+    </view>
+  </view>
+</view>

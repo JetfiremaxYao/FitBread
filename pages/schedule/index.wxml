@@ -1,0 +1,52 @@
+<view class="page schedule-page">
+  <view class="schedule-day">SCHEDULE</view>
+  <view class="schedule-top-title">设置排班</view>
+
+  <view class="page-head card-soft">
+    <view class="page-title">设置你的排班</view>
+    <view class="page-desc">系统会根据排班生成适合的饮食计划</view>
+    <view class="schedule-summary">
+      <view class="summary-pill">轻食模式</view>
+      <view class="summary-pill active">本周生效</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>快捷模板</text>
+      <text class="muted">一键套用</text>
+    </view>
+    <scroll-view scroll-x class="template-row">
+      <view class="template-list">
+        <block wx:for="{{templates}}" wx:key="*this">
+          <view class="chip template-chip {{currentTemplateIndex === index ? 'active' : ''}}" data-index="{{index}}" bindtap="onTemplateTap">
+            {{item}}
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>本周排班</text>
+      <text class="muted" bindtap="onSave">保存</text>
+    </view>
+    <view class="schedule-card card">
+      <block wx:for="{{weeklySchedule}}" wx:key="day">
+        <view class="schedule-row {{index === 5 ? 'highlight' : ''}}">
+          <view class="schedule-date">
+            <text class="schedule-day">{{item.day}}</text>
+            <text class="muted schedule-sub">{{item.date}}</text>
+          </view>
+          <picker mode="selector" range="{{shifts}}" bindchange="onShiftChange" data-index="{{index}}">
+            <view class="input-shell schedule-picker">
+              <text>{{item.shift}}</text>
+              <text class="muted">⌄</text>
+            </view>
+          </picker>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

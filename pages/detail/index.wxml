@@ -1,0 +1,55 @@
+<view class="page detail-page">
+  <view class="card-soft detail-hero">
+    <view class="detail-topline">品牌面包数据库</view>
+    <view class="detail-name">{{bread.name}}</view>
+    <view class="detail-meta">{{bread.weight}} · {{bread.energy}} · 全量同步</view>
+    <view class="detail-image">
+      <view class="bread-block">🍞</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title"><text>分类筛选</text></view>
+    <scroll-view scroll-x class="category-scroll">
+      <view class="category-list">
+        <block wx:for="{{categories}}" wx:key="key">
+          <view class="chip category-chip {{activeCategory === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="onCategoryTap">
+            {{item.icon}} {{item.name}}
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section">
+    <view class="section-title"><text>营养成分</text></view>
+    <view class="detail-card card">
+      <view class="detail-row"><text>蛋白质</text><text>{{bread.protein}}</text></view>
+      <view class="detail-row"><text>脂肪</text><text>{{bread.fat}}</text></view>
+      <view class="detail-row"><text>碳水化物</text><text>{{bread.carbs}}</text></view>
+      <view class="detail-row"><text>钠</text><text>{{bread.sodium}}</text></view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title"><text>该分类全部面包</text></view>
+    <view class="bread-list card">
+      <block wx:for="{{breadList}}" wx:key="id">
+        <view class="bread-item">
+          <view class="bread-main">
+            <text class="bread-name">{{item.icon}} {{item.name}}</text>
+            <text class="bread-features">{{item.features.join(' · ')}}</text>
+          </view>
+          <view class="bread-metrics">
+            <text class="bread-cal">{{item.cal}} kcal/100g</text>
+            <text class="bread-serving">{{item.serving}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <button class="btn-primary detail-btn" bindtap="onBuy">查看购买链接</button>
+  </view>
+</view>

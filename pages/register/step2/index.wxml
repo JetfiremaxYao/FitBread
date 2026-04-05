@@ -1,0 +1,26 @@
+<view class="page register-page">
+  <view class="register-card card-soft">
+    <view class="register-title">设定你的目标</view>
+    <view class="register-desc">系统会根据目标体重生成每日建议热量。</view>
+
+    <view class="form-group">
+      <text class="form-label">目标体重</text>
+      <view class="input-shell">52 kg</view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">预期周期</text>
+      <view class="toggle-row">
+        <view class="chip active">3个月</view>
+        <view class="chip">6个月</view>
+        <view class="chip">1年</view>
+      </view>
+    </view>
+
+    <view class="tip-box">
+      建议每周减重 0.5 - 1kg，更健康也更稳定。
+    </view>
+
+    <button class="btn-primary register-btn" bindtap="onNext">下一步</button>
+  </view>
+</view>

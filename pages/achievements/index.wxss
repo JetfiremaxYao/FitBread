@@ -1,0 +1,38 @@
+.achievements-head {
+  padding: 28rpx;
+}
+
+.page-title {
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.page-desc {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--subtle);
+}
+
+.achievement-list {
+  display: grid;
+  gap: 18rpx;
+}
+
+.achievement-card {
+  padding: 26rpx 24rpx;
+}
+
+.achievement-card.active {
+  border: 2rpx solid rgba(139, 111, 71, 0.16);
+}
+
+.achievement-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.achievement-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--subtle);
+}

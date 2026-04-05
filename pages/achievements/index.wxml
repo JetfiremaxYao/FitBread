@@ -1,0 +1,15 @@
+<view class="page achievements-page">
+  <view class="card-soft achievements-head">
+    <view class="page-title">成就中心</view>
+    <view class="page-desc">把坚持拆成小目标，更容易走到最后。</view>
+  </view>
+
+  <view class="section achievement-list">
+    <block wx:for="{{achievements}}" wx:key="name">
+      <view class="achievement-card card {{item.active ? 'active' : ''}}">
+        <view class="achievement-name">{{item.name}}</view>
+        <view class="achievement-desc">{{item.desc}}</view>
+      </view>
+    </block>
+  </view>
+</view>

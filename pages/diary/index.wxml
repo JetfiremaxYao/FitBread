@@ -1,0 +1,178 @@
+<view class="page diary-page">
+  <view class="day-head">
+    <view class="day-label">{{diaryPage.dayLabel}}</view>
+    <view class="day-title">{{diaryPage.title}}</view>
+    <view class="day-subtitle">{{diaryPage.subtitle}}</view>
+  </view>
+
+  <view class="day-card card-soft">
+    <view class="day-card-title">今天形勒陪你 <text class="strong">{{diaryPage.mealsDone}}</text> 餐</view>
+    <view class="day-ratio">
+      <text class="done">{{diaryPage.mealsDone}}</text>
+      <text class="split">/{{diaryPage.mealsTotal}}</text>
+    </view>
+    <view class="day-note">· {{diaryPage.dayNote}}</view>
+  </view>
+
+  <view class="section-plan">
+    <view class="plan-title-row">
+      <text class="plan-prefix">今日饮食计划</text>
+      <text class="plan-total">今日约 {{diaryPage.planCalories}} kcal</text>
+    </view>
+  </view>
+
+  <view class="timeline card">
+    <block wx:for="{{diaryPage.timeline}}" wx:key="time">
+      <view class="timeline-item">
+        <view class="timeline-time">{{item.time}}</view>
+        <view class="timeline-label {{item.active ? 'active' : ''}}">{{item.label}}</view>
+        <view class="timeline-dot {{item.active ? 'dot-active' : ''}}"></view>
+      </view>
+    </block>
+  </view>
+
+  <view class="meals-list">
+    <block wx:for="{{diaryPage.meals}}" wx:for-item="meal" wx:for-index="mealIndex" wx:key="key">
+      <view class="meal-card card {{meal.completed ? 'checked' : ''}}" data-meal-index="{{mealIndex}}" bindtap="onToggleMealDone">
+        <view class="meal-head">
+          <text class="meal-check">{{meal.completed ? '✓' : '○'}}</text>
+          <view class="meal-line1">
+            <text class="meal-time">{{meal.time}}</text>
+            <text class="meal-name">{{meal.mealName}}</text>
+            <text class="meal-kcal">{{meal.targetCalories}}kcal</text>
+          </view>
+          <button class="meal-inline-add" data-meal-index="{{mealIndex}}" catchtap="onOpenAddMenu">+ 添加</button>
+        </view>
+
+        <view class="meal-body" catchtap="noop">
+          <block wx:if="{{meal.items.length}}">
+            <block wx:for="{{meal.items}}" wx:for-item="food" wx:key="id">
+              <view class="food-row">
+                <view class="food-left">
+                  <text class="food-name">{{food.name}}</text>
+                  <text class="food-kcal">{{food.calories}}kcal</text>
+                  <text class="food-macro" wx:if="{{food.protein || food.fat || food.carbs}}">蛋白{{food.protein || 0}}g · 脂肪{{food.fat || 0}}g · 碳水{{food.carbs || 0}}g</text>
+                </view>
+                <text class="food-delete" data-meal-index="{{mealIndex}}" data-item-id="{{food.id}}" bindtap="onRemoveMealItem">删除</text>
+              </view>
+            </block>
+          </block>
+          <block wx:else>
+            <view class="empty-text">还没有记录，先添加你实际吃的内容</view>
+          </block>
+        </view>
+
+      </view>
+    </block>
+  </view>
+
+  <button class="record-btn" bindtap="onRecordToday" wx:if="{{!todayRecorded}}">
+    <view class="record-title">记录今天的陪伴</view>
+    <view class="record-sub">先勾选三餐，再一键确认</view>
+  </button>
+
+  <view class="complete-card" wx:if="{{todayRecorded}}">
+    <view class="complete-icon">✓</view>
+    <view class="complete-title">又进步了一点</view>
+    <view class="complete-sub">今天也认真吃饭了</view>
+  </view>
+
+  <view class="body-log card">
+    <view class="body-log-head" bindtap="onToggleBodyLog">
+      <text class="body-log-title">身体运行状态</text>
+      <text class="body-log-toggle">{{bodyExpanded ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+
+    <view class="body-log-content" wx:if="{{bodyExpanded}}">
+      <block wx:for="{{diaryPage.bodyLog}}" wx:key="key">
+        <view class="body-log-row">
+          <text>{{item.label}}</text>
+          <text class="body-log-value">{{item.value}}</text>
+        </view>
+      </block>
+
+      <view class="weight-card card-soft">
+        <view class="weight-head">
+          <text>体重变化</text>
+          <view class="weight-tabs">
+            <text class="weight-tab {{weightRange === '3d' ? 'active' : ''}}" data-range="3d" bindtap="onSwitchWeightRange">3日</text>
+            <text class="weight-tab {{weightRange === '7d' ? 'active' : ''}}" data-range="7d" bindtap="onSwitchWeightRange">7日</text>
+            <text class="weight-tab {{weightRange === '14d' ? 'active' : ''}}" data-range="14d" bindtap="onSwitchWeightRange">14日</text>
+          </view>
+        </view>
+        <view class="weight-chart">
+          <block wx:for="{{weightDots}}" wx:key="index">
+            <view class="weight-dot" style="left: {{item.left}}; top: {{item.top}};"></view>
+          </block>
+        </view>
+        <view class="weight-stat-row">
+          <view>
+            <text class="weight-stat-value">{{diaryPage.weightSeries.delta}}</text>
+            <text class="weight-stat-label">kg</text>
+          </view>
+          <view>
+            <text class="weight-stat-value">{{diaryPage.weightSeries.trend}}</text>
+            <text class="weight-stat-label">趋势</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="meal-tip muted" bindtap="onDetail">查看食材详情与营养信息 ></view>
+
+  <view class="sheet-mask" wx:if="{{showAddTypeSheet || showBreadPicker || showCustomForm}}" bindtap="onCloseAddPopups">
+    <view class="sheet-card" wx:if="{{showAddTypeSheet}}" catchtap="noop">
+      <view class="sheet-title">添加到{{addMealName}}</view>
+      <view class="type-actions">
+        <button class="type-btn" bindtap="onChooseBreadType">选择产品面包</button>
+        <button class="type-btn" bindtap="onChooseCustomType">填写自定义食物</button>
+      </view>
+    </view>
+
+    <view class="sheet-card bread-sheet" wx:if="{{showBreadPicker}}" catchtap="noop">
+      <view class="sheet-title">选择品牌面包</view>
+      <scroll-view scroll-x class="bread-cat-scroll">
+        <view class="bread-cat-list">
+          <block wx:for="{{breadCategories}}" wx:key="key">
+            <view class="chip bread-cat-chip {{activeBreadCategory === item.key ? 'active' : ''}}" data-category-key="{{item.key}}" bindtap="onSwitchBreadCategory">{{item.icon}} {{item.name}}</view>
+          </block>
+        </view>
+      </scroll-view>
+      <scroll-view scroll-y class="bread-options-scroll">
+        <block wx:for="{{breadOptions}}" wx:key="id">
+          <view class="bread-option" data-bread-id="{{item.id}}" data-bread-name="{{item.name}}" data-bread-cal="{{item.cal}}" data-bread-serving="{{item.serving}}" bindtap="onSelectBread">
+            <view class="bread-option-main">
+              <text class="bread-option-name">{{item.icon}} {{item.name}}</text>
+              <text class="bread-option-meta">{{item.serving}} · {{item.cal}}kcal/100g</text>
+            </view>
+            <text class="bread-option-add">添加</text>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+
+    <view class="sheet-card" wx:if="{{showCustomForm}}" catchtap="noop">
+      <view class="sheet-title">填写自定义食物</view>
+      <view class="custom-form">
+        <input class="custom-input" placeholder="食物名称" placeholder-class="placeholder" value="{{customDraftName}}" bindinput="onCustomNameInput" />
+        <view class="custom-suggestion-list" wx:if="{{customSuggestions.length}}">
+          <block wx:for="{{customSuggestions}}" wx:key="index">
+            <view class="custom-suggestion-item" data-index="{{index}}" bindtap="onPickCustomSuggestion">
+              <text class="custom-suggestion-name">{{item.name}}</text>
+              <text class="custom-suggestion-meta">{{item.calories}}kcal · P{{item.protein || 0}} F{{item.fat || 0}} C{{item.carbs || 0}}</text>
+            </view>
+          </block>
+        </view>
+        <input class="custom-input" type="number" placeholder="热量 kcal" placeholder-class="placeholder" value="{{customDraftCalories}}" bindinput="onCustomCaloriesInput" />
+        <view class="custom-grid">
+          <input class="custom-input" type="digit" placeholder="蛋白质 g" placeholder-class="placeholder" value="{{customDraftProtein}}" bindinput="onCustomProteinInput" />
+          <input class="custom-input" type="digit" placeholder="脂肪 g" placeholder-class="placeholder" value="{{customDraftFat}}" bindinput="onCustomFatInput" />
+          <input class="custom-input" type="digit" placeholder="碳水 g" placeholder-class="placeholder" value="{{customDraftCarbs}}" bindinput="onCustomCarbsInput" />
+        </view>
+        <input class="custom-input" placeholder="份量（可选，例如 120g）" placeholder-class="placeholder" value="{{customDraftAmount}}" bindinput="onCustomAmountInput" />
+        <button class="custom-submit" bindtap="onSubmitCustomFood">确认添加</button>
+      </view>
+    </view>
+  </view>
+</view>

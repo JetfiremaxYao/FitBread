@@ -1,0 +1,16 @@
+<view class="page quickadd-page">
+  <view class="card-soft quickadd-head">
+    <view class="page-title">快速添加</view>
+    <view class="page-desc">搜索、扫码、历史记录都可以直接添加。</view>
+    <view class="input-shell quickadd-input" bindtap="onSearch">搜索食物 / 输入关键字</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title"><text>常用入口</text></view>
+    <view class="grid-3">
+      <view class="quick-card card" bindtap="onAdd"><text class="quick-icon">🔍</text><text class="quick-label">搜索</text></view>
+      <view class="quick-card card" bindtap="onAdd"><text class="quick-icon">📷</text><text class="quick-label">扫码</text></view>
+      <view class="quick-card card" bindtap="onAdd"><text class="quick-icon">🕘</text><text class="quick-label">历史</text></view>
+    </view>
+  </view>
+</view>

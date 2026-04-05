@@ -1,0 +1,35 @@
+<view class="page register-page">
+  <view class="register-card card-soft">
+    <view class="register-title">你的生活方式</view>
+    <view class="register-desc">选择排班与饮食偏好，系统会给出初始推荐。</view>
+
+    <view class="form-group">
+      <text class="form-label">职业排班</text>
+      <view class="toggle-row">
+        <view class="chip active">正常白班</view>
+        <view class="chip">固定夜班</view>
+        <view class="chip">轮班</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">活动强度</text>
+      <view class="toggle-row">
+        <view class="chip active">轻活动</view>
+        <view class="chip">久坐</view>
+        <view class="chip">中等活动</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">饮食偏好</text>
+      <view class="toggle-row">
+        <view class="chip active">均衡饮食</view>
+        <view class="chip">低碳</view>
+        <view class="chip">高蛋白</view>
+      </view>
+    </view>
+
+    <button class="btn-primary register-btn" bindtap="onStart">开始使用</button>
+  </view>
+</view>

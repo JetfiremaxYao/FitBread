@@ -1,0 +1,19 @@
+.quickadd-head {
+  padding: 28rpx;
+}
+
+.page-title {
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.page-desc {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--subtle);
+}
+
+.quickadd-input {
+  margin-top: 22rpx;
+  color: var(--subtle);
+}

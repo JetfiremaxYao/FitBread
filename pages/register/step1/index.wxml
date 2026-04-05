@@ -1,0 +1,31 @@
+<view class="page register-page">
+  <view class="register-card card-soft">
+    <view class="register-title">FitBread 欢迎你</view>
+    <view class="register-desc">先完成基础信息，系统会生成适合你的初始目标。</view>
+
+    <view class="form-group">
+      <text class="form-label">性别</text>
+      <view class="toggle-row">
+        <view class="chip active">女</view>
+        <view class="chip">男</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">身高（cm）</text>
+      <view class="input-shell">165</view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">体重（kg）</text>
+      <view class="input-shell">58</view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">出生年份</text>
+      <view class="input-shell">1996</view>
+    </view>
+
+    <button class="btn-primary register-btn" bindtap="onNext">下一步</button>
+  </view>
+</view>

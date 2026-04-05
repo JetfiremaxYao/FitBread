@@ -1,0 +1,70 @@
+{
+  "pages": [
+    "pages/diary/index",
+    "pages/schedule/index",
+    "pages/data/index",
+    "pages/profile/index",
+    "pages/register/step1/index",
+    "pages/register/step2/index",
+    "pages/register/step3/index",
+    "pages/detail/index",
+    "pages/quick-add/index",
+    "pages/achievements/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F5F0E8",
+    "navigationBarTitleText": "FitBread",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F0E8"
+  },
+  "tabBar": {
+    "color": "#9B8A73",
+    "selectedColor": "#8B6F47",
+    "backgroundColor": "#FFFDF9",
+    "borderStyle": "white",
+    "items": [
+      {
+        "pagePath": "pages/diary/index",
+        "name": "日记",
+        "text": "日记"
+      },
+      {
+        "pagePath": "pages/schedule/index",
+        "name": "排班",
+        "text": "排班"
+      },
+      {
+        "pagePath": "pages/data/index",
+        "name": "数据",
+        "text": "数据"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "name": "我的",
+        "text": "我的"
+      }
+    ],
+    "list": [
+      {
+        "pagePath": "pages/diary/index",
+        "text": "日记"
+      },
+      {
+        "pagePath": "pages/schedule/index",
+        "text": "排班"
+      },
+      {
+        "pagePath": "pages/data/index",
+        "text": "数据"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

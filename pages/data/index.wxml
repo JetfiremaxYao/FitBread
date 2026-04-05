@@ -1,0 +1,98 @@
+<view class="page data-page">
+  <view class="dashboard-head">
+    <view class="dashboard-day">DAY 03</view>
+    <view class="dashboard-title">身体运行日志</view>
+    <view class="dashboard-sub">趋势比单日更重要，继续稳步前进</view>
+  </view>
+
+  <view class="card data-summary">
+    <view class="grid-3 dashboard-stats">
+      <view class="dashboard-stat">
+        <text class="dashboard-value">{{user.streak}}</text>
+        <text class="dashboard-label">连续打卡</text>
+      </view>
+      <view class="dashboard-stat">
+        <text class="dashboard-value">{{user.weightChange}}</text>
+        <text class="dashboard-label">体重变化</text>
+      </view>
+      <view class="dashboard-stat">
+        <text class="dashboard-value">{{user.targetProgress}}%</text>
+        <text class="dashboard-label">目标达成</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section quick-grid">
+    <view class="quick-card card" data-target="weight" bindtap="onJump">
+      <text class="quick-icon">⚖️</text>
+      <text class="quick-label">记体重</text>
+    </view>
+    <view class="quick-card card" data-target="body" bindtap="onJump">
+      <text class="quick-icon">📏</text>
+      <text class="quick-label">身体数据</text>
+    </view>
+    <view class="quick-card card" data-target="history" bindtap="onJump">
+      <text class="quick-icon">📈</text>
+      <text class="quick-label">历史记录</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>体重变化</text>
+      <text class="muted" data-target="history" bindtap="onJump">查看全部 ></text>
+    </view>
+    <view class="chart-card card">
+      <view class="weight-tabs">
+        <text class="weight-tab {{weightRange === '3d' ? 'active' : ''}}" data-range="3d" bindtap="onRangeTap">3日</text>
+        <text class="weight-tab {{weightRange === '7d' ? 'active' : ''}}" data-range="7d" bindtap="onRangeTap">7日</text>
+        <text class="weight-tab {{weightRange === '14d' ? 'active' : ''}}" data-range="14d" bindtap="onRangeTap">14日</text>
+      </view>
+      <view class="chart-box">
+        <block wx:for="{{weightDots}}" wx:key="index">
+          <view class="chart-point" style="left: {{item.left}}; top: {{item.top}};"></view>
+        </block>
+      </view>
+      <view class="chart-head">
+        <text class="chart-value">{{weightDelta}}kg</text>
+        <text class="chart-tag">{{weightTrend}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>目标进度</text>
+      <text class="muted">本周状态</text>
+    </view>
+    <view class="grid-2">
+      <view class="progress-card card-soft">
+        <text class="progress-title">7天解锁计划</text>
+        <text class="progress-number">Day 3/7</text>
+        <view class="progress-bar"><view class="progress-fill" style="width: 42%;"></view></view>
+        <text class="muted progress-note">再坚持几天解锁一档</text>
+      </view>
+      <view class="progress-card card-soft">
+        <text class="progress-title">本周打卡</text>
+        <text class="progress-number">4/7</text>
+        <view class="progress-bar"><view class="progress-fill" style="width: 58%;"></view></view>
+        <text class="muted progress-note">继续保持节奏</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>详细数据</text>
+      <text class="muted">当前状态</text>
+    </view>
+    <view class="detail-card card">
+      <block wx:for="{{detailItems}}" wx:key="label">
+        <view class="detail-row">
+          <text>{{item.label}}</text>
+          <text class="detail-value">{{item.value}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
